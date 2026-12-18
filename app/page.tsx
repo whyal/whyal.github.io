@@ -56,12 +56,12 @@ export default function Home() {
                                 href={proj.link}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="group block rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 transition-colors hover:border-[var(--muted)]"
+                                className="group block rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 transition-colors duration-300 ease-out hover:border-[var(--muted)] hover:delay-150"
                             >
                                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                                     <h3 className="font-medium">
                                         {proj.name}
-                                        <span className="ml-1 inline-block text-[var(--muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                                        <span className="ml-1 inline-block text-[var(--muted)] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:delay-150">
                                             ↗
                                         </span>
                                     </h3>

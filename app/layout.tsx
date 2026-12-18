@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
+import CursorGlow from "./cursor-glow";
 
 const geist = Geist({ subsets: ["latin"] });
 
@@ -16,7 +17,10 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className={`h-full ${geist.className}`}>
-            <body className="min-h-full antialiased">{children}</body>
+            <body className="min-h-full antialiased">
+                <CursorGlow />
+                {children}
+            </body>
         </html>
     );
 }

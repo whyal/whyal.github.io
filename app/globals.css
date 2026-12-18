@@ -1,24 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #fafafa;
-  --fg: #171717;
-  --muted: #666;
-  --border: #e5e5e5;
-  --card: #fff;
+    --bg: #fafafa;
+    --fg: #171717;
+    --muted: #666;
+    --border: #e5e5e5;
+    --card: #fff;
+    --glow: 205, 120, 55;
+    --glow-alpha: 0.16;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0a0a0a;
-    --fg: #ededed;
-    --muted: #a1a1a1;
-    --border: #262626;
-    --card: #111;
-  }
+    :root {
+        --bg: #0a0a0a;
+        --fg: #ededed;
+        --muted: #a1a1a1;
+        --border: #262626;
+        --card: #111;
+        --glow: 255, 255, 255;
+        --glow-alpha: 0.09;
+    }
 }
 
-html, body {
-  background: var(--bg);
-  color: var(--fg);
+html {
+    background: var(--bg);
+}
+
+body {
+    color: var(--fg);
+}
+
+.cursor-glow {
+    background: radial-gradient(
+        circle closest-side,
+        rgba(var(--glow), var(--glow-alpha)) 0%,
+        rgba(var(--glow), calc(var(--glow-alpha) * 0.7)) 25%,
+        rgba(var(--glow), calc(var(--glow-alpha) * 0.3)) 55%,
+        rgba(var(--glow), calc(var(--glow-alpha) * 0.08)) 80%,
+        rgba(var(--glow), 0) 100%
+    );
+    filter: blur(40px);
+    will-change: transform;
 }
